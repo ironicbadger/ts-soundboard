@@ -15,6 +15,7 @@ services:
       SOUNDBOARD_TSNET_MODE: https
       SOUNDBOARD_TSNET_AUTHKEY: ${SOUNDBOARD_TSNET_AUTHKEY:?set SOUNDBOARD_TSNET_AUTHKEY}
       SOUNDBOARD_TSNET_STATE_DIR: /data/tsnet-state
+      TSNET_FORCE_LOGIN: ${TSNET_FORCE_LOGIN:-1}
 
 volumes:
   ts-soundboard-data:

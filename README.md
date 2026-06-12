@@ -10,7 +10,7 @@ The included `compose.yaml` pulls the published Docker package from GitHub Conta
 
 Start the soundboard:
 
-```sh
+```yaml
 services:
   ts-soundboard:
     image: ghcr.io/ironicbadger/ts-soundboard:latest
@@ -26,12 +26,15 @@ services:
       SOUNDBOARD_TSNET: "true"
       SOUNDBOARD_TSNET_HOSTNAME: soundboard
       SOUNDBOARD_TSNET_MODE: https
-      SOUNDBOARD_TSNET_AUTHKEY: tsauthkey-...
+      SOUNDBOARD_TSNET_AUTHKEY: tskey-auth-...
       SOUNDBOARD_TSNET_STATE_DIR: /data/tsnet-state
+      TSNET_FORCE_LOGIN: "1"
 
 volumes:
   ts-soundboard-data:
 ```
+
+`TSNET_FORCE_LOGIN` makes tsnet consume the auth key on first start. Keep the `/data` volume so Tailscale state persists across restarts.
 
 ## License
 
