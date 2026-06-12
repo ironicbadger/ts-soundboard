@@ -20,6 +20,6 @@ USER app
 ENV SOUNDBOARD_AUDIO_DIR=/sounds \
     SOUNDBOARD_TSNET_STATE_DIR=/data/tsnet-state
 
-EXPOSE 8080 443
+EXPOSE 80 443 8080
 VOLUME ["/sounds", "/data"]
 ENTRYPOINT ["ts-soundboard"]
