@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TS Soundboard</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Library">
+        <div class="sidebar-heading">TS Soundboard</div>
+        <button class="set-row active" type="button">
+          <span>All Sounds</span>
+          <kbd id="sound-count">0</kbd>
+        </button>
+        <button class="set-row" type="button">
+          <span>Recent</span>
+          <kbd id="recent-count">0</kbd>
+        </button>
+        <div class="sidebar-spacer"></div>
+        <div class="library-path" id="library-path"></div>
+      </aside>
+
+      <header class="transport">
+        <label class="master-control">
+          <span>Master Volume</span>
+          <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.9">
+        </label>
+        <div class="now-playing" id="now-playing">Ready</div>
+        <div class="transport-actions">
+          <button class="tool-button" id="pause-all" type="button" title="Pause all">Pause</button>
+          <button class="tool-button" id="stop-all" type="button" title="Stop all">Stop</button>
+          <button class="tool-button" id="fade-all" type="button" title="Fade all">Fade</button>
+          <button class="tool-button bright" id="reload-library" type="button" title="Reload library">Reload</button>
+        </div>
+      </header>
+
+      <main class="board" aria-label="Sound pads">
+        <div class="sound-grid" id="sound-grid"></div>
+        <div class="empty-state hidden" id="empty-state">
+          <h1>No sounds yet</h1>
+          <p>Mount audio files into the configured library directory and reload.</p>
+        </div>
+      </main>
+
+      <aside class="inspector" aria-label="Sound inspector">
+        <div class="inspector-top">
+          <label>
+            <span>Name</span>
+            <input id="selected-name" type="text" readonly value="">
+          </label>
+        </div>
+        <div class="inspector-wave">
+          <div class="inspector-actions">
+            <button class="icon-button" id="restart-sound" type="button" title="Back">Back</button>
+            <button class="icon-button stop" id="stop-sound" type="button" title="Stop">Stop</button>
+            <button class="icon-button" id="fade-sound" type="button" title="Fade out">Fade</button>
+          </div>
+          <div class="large-wave-wrap">
+            <canvas id="large-wave" width="640" height="180"></canvas>
+            <span class="playhead" id="large-playhead"></span>
+          </div>
+          <div class="time-row">
+            <span id="selected-in">In: 0:00.0</span>
+            <span id="selected-remaining">Remaining: 0:00.0</span>
+            <span id="selected-out">Out: 0:00.0</span>
+          </div>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Inspector tabs">
+          <button class="active" type="button">Settings</button>
+          <button type="button">Notes</button>
+        </div>
+        <div class="settings-panel">
+          <label class="slider-row">
+            <span>Volume</span>
+            <input id="selected-volume" type="range" min="0" max="1" step="0.01" value="1">
+            <output id="selected-volume-label">100%</output>
+          </label>
+          <label class="check-row">
+            <input id="selected-loop" type="checkbox">
+            <span>Loop</span>
+          </label>
+          <label class="check-row">
+            <input id="selected-hold" type="checkbox">
+            <span>Only play while pressed</span>
+          </label>
+        </div>
+        <div class="file-footer" id="selected-file">File: none</div>
+      </aside>
+    </div>
+    <script src="/app.js?v=2" defer></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+/ts-soundboard
+/sounds/
+/data/
+/tsnet-state/
+.DS_Store

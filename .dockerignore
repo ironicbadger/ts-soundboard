@@ -1,0 +1,7 @@
+.git
+tsnet-state
+ts-soundboard
+sounds
+data
+*.log
+.DS_Store
